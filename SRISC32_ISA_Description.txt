@@ -1,0 +1,38 @@
+;======================================================================================================================
+; SRISC-32 ISA Description:
+;
+; Format: Mnemonic, Opcode (hex), Operands, Description 
+;
+; NOP   (0x00)  [No operands]                         "Does nothing"
+; HLT   (0x01)  [No operands]                         "Halts the CPU"
+; ADD   (0x02)  [rD, rA, rB]                          "Adds rA and rB ->rD"
+; SUB   (0x03)  [rD, rA, rB]                          "Subtracts rA and rB ->rD"
+; AND   (0x04)  [rD, rA, rB]                          "ANDs rA and rB ->rD"
+; OR    (0x05)  [rD, rA, rB]                          "ORs rA and rB ->rD"
+; XOR   (0x06)  [rD, rA, rB]                          "XORs rA and rB ->rD"
+; MUL   (0x07)  [rD, rA, rB]                          "Multiplies rA and rB ->rD"
+; LSH   (0x08)  [rD, rA, rB]                          "Shifts rA by rB times to the left ->rD"
+; RSH   (0x09)  [rD, rA, rB]                          "Shifts rA by rB times to the right ->rD"
+; ADDI  (0x0A)  [rD, Imm]                             "Adds rD and Immediate ->rD"
+; SUBI  (0x0B)  [rD, Imm]                             "Subtracts rD and Immediate ->rD"
+; ANDI  (0x0C)  [rD, Imm]                             "ANDs rD and Immediate ->rD"
+; ORI   (0x0D)  [rD, Imm]                             "ORs rD and Immediate ->rD"
+; XORI  (0x0E)  [rD, Imm]                             "XORs rD and Immediate ->rD"
+; MULI  (0x0F)  [rD, Imm]                             "Multiplies rD and Immediate ->rD"
+; LSHI  (0x10)  [rD, Imm]                             "Shifts rD by Immediate times to the left ->rD"
+; RSHI  (0x11)  [rD, Imm]                             "Shifts rD by Immediate times to the right -> rD"
+; LDI   (0x12)  [rD, Imm]                             "Loads Immediate ->rD"
+; JMP   (0x13)  [Addr]                                "Jumps to Immediate Addr"
+; BRH   (0x14)  [Condition, Addr]                     "Jumps to Immediate if the condition is met"
+; LOD   (0x15)  [Size, rD, rA (Addr), Offset]         "Loads mem[rA + Offset] ->rD"
+; STR   (0x16)  [Size, rB (Data), rA (Addr), Offset]  "Stores rB at mem[rA + Offset]"
+; LDPC  (0x17)  [rD]                                  "Load Program Counter ->rD"
+; JR    (0x18)  [rB (Addr)]                           "Jumps to Addr stored in rB"
+; JAL   (0x19)  [rD, Addr]                            "Jumps to Immediate Addr and stores return address ->rD"
+; CMP   (PSDI)  [rA, rB]                              "Compares rA and rB"
+; MOV   (PSDI)  [rD, rA]                              "Copies data from rA ->rD"
+; CALL  (PSDI)  [Addr]                                "Calls a function at Immediate Addr"
+; RET   (PSDI)  [No operands]                         "Returns from the called function"
+; 
+;======================================================================================================================
+

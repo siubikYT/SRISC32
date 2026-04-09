@@ -1,0 +1,31 @@
+;==================================================
+; SRISC-32 Calling Convention:
+;
+; r1 = Function Result
+; r2 = arg_1
+; r3 = arg_2
+; r4 = arg_3
+; r5 = arg_4
+; r6 = arg_5
+; r7 = arg_6
+; r8 = arg_7
+; r9 = arg_8
+; r10 = Stack Pointer (SP)
+; r11-r14 = Whatever
+; r15 = Return Address Register (RA)
+;
+; r1-r9, r15 Caller-saved
+; r10 Callee-saved
+;
+; Stack grows, doesn't shrink.
+; Example:
+;
+; When saving to the stack:
+;   str dword r3 r10 0
+;   addi r10 4
+;
+; When retreiving saved values from the stack:
+;   subi r10 4
+;   lod dword r3 r10 0
+;
+;==================================================
